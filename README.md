@@ -5,34 +5,6 @@
 <h1 align="center">AvtoNarx — Backend</h1>
 
 <p align="center">
-  O'zbekiston bozoridagi avtomobillar uchun rasmiy va bozor narxlarini yig'ib,<br>
-  tozalab va ochiq API orqali taqdim etuvchi Laravel backend xizmati.
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white" alt="PHP">
-  <img src="https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white" alt="Laravel">
-  <img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL">
-  <img src="https://img.shields.io/badge/Redis-7-DC382D?logo=redis&logoColor=white" alt="Redis">
-  <img src="https://img.shields.io/github/actions/workflow/status/mirmakhmudx/AvtoNarx_backend/ci.yml?branch=main&label=CI" alt="CI">
-  <img src="https://img.shields.io/badge/license-MIT-blue" alt="License">
-</p>
-
----
-
-## Loyiha haqida
-
-**AvtoNarx** — turli manbalardan (rasmiy diler saytlari, e'lon platformalari) avtomobil narxlarini avtomatik yig'ib, normallashtirib, statistik jihatdan tozalab, ishonchli **rasmiy narx** va **bozor (mediana) narxi** ko'rinishida tashqi dunyoga ochiq API orqali taqdim etuvchi tizim.
-
-Loyiha to'liq texnik topshiriq (TZ) asosida qurilgan va quyidagi asosiy oqimni amalga oshiradi:
-cat > README.md << 'EOF'
-<p align="center">
-  <img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="260" alt="Laravel">
-</p>
-
-<h1 align="center">AvtoNarx — Backend</h1>
-
-<p align="center">
   A Laravel backend service that collects, normalizes, and cleans official and market prices<br>
   for cars in the Uzbekistan market, and exposes them through a public API.
 </p>
@@ -54,6 +26,7 @@ cat > README.md << 'EOF'
 
 The project is built directly from a formal technical specification (TZ) and implements the following pipeline:
 
+```text
 Parser (PHP, HTTP + DOM crawling)
 │ gzip + Idempotency-Key + content_hash
 ▼
@@ -74,7 +47,7 @@ Public API ── Redis cache + ETag/304
 │
 ▼
 Admin panel (Filament) ── moderation, audit log, MFA
-
+```
 
 ## Key features
 
@@ -182,6 +155,7 @@ The full OpenAPI specification lives at [`docs/openapi.yaml`](docs/openapi.yaml)
 
 ## Project structure
 
+```text
 app/
 ├── Console/Commands/ # Artisan commands (parser, cleanup, discovery)
 ├── Filament/ # Admin panel resources and pages
@@ -205,7 +179,7 @@ tests/
 ├── Unit/
 ├── Feature/
 └── ...
-
+```
 
 ## Testing
 
